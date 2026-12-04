@@ -912,6 +912,72 @@
           user, though the number of available items is left to the
           discretion of those implementing and deploying the server.
         </p>
+        <aside id="example-outbox-unpaged" class="example" title="An outbox collection without paging">
+            <p>This example shows an <code>outbox</code> collection for an actor. The <code>orderedItems</code> property has fewer members than the <code>totalItems</code> property value, because the members have   been filtered for the requester. Two items are referenced by their object identifier; one is included as an <a href="https://www.w3.org/TR/json-ld11/#embedding">embedded object</a>.</p>
+            <pre class="json highlight">
+            {
+              "@context": "https://www.w3.org/ns/activitystreams",
+              "id": "https://social.example/collection/GLsikaVRSH",
+              "type": "OrderedCollection",
+              "attributedTo": "https://social.example/person/gwwQIra29q",
+              "summaryMap": {
+                "en": "Outbox collection for Kavya Rao"
+              },
+              "totalItems": 8,
+              "to": "as:Public",
+              "orderedItems": [
+                "https://social.example/create/BORLmFPQIC",
+                {
+                  "id": "https://social.example/add/SIxGh2OkNq",
+                  "type": "Add",
+                  "object": "https://remote.example/image/oAKQBOOr7Q",
+                  "target": "https://social.example/collection/atKyy5tXPW"
+                },
+                "https://social.example/like/8iUd7Kn6oQ"
+              ]
+            }
+            </pre>
+        </aside>
+        <aside id="example-outbox-paged" class="example" title="An outbox collection with paging">
+            <p>This example shows an <code>outbox</code> collection for an actor with <a href="https://www.w3.org/TR/activitystreams-core/#paging">collection paging</a>. The <code>first</code> property identifies the first page, which is also the <code>current</code> page, that is, the most recent additions to the collection.</p>
+            <pre class="json highlight">
+            {
+              "@context": "https://www.w3.org/ns/activitystreams",
+              "id": "https://photos.example/78F0E171-43B9-4123-8827-52B67715122B",
+              "type": "OrderedCollection",
+              "attributedTo": "https://photos.example/828F371A-15B8-46AA-BF47-3E30CEFB8702",
+              "to": "as:Public",
+              "summary": "Outbox collection for Giulia Moretti",
+              "totalItems": 30714,
+              "first": "https://photos.example/D6AC2CA4-DD06-4934-AF6D-AEEAF1E177DE",
+              "last": "https://photos.example/509BABA7-04A7-41F1-BE7A-D34CF3649C07",
+              "current": "https://photos.example/D6AC2CA4-DD06-4934-AF6D-AEEAF1E177DE"
+            }
+            </pre>
+        </aside>
+        <aside id="example-outbox-page" class="example" title="An outbox collection page">
+            <p>This example shows a page of the <code>outbox</code> collection from the previous example.</p>
+            <pre class="json highlight">
+            {
+              "@context": "https://www.w3.org/ns/activitystreams",
+              "id": "https://photos.example/f3c757dc-2f52-429f-973d-17e5f5582116",
+              "type": "OrderedCollectionPage",
+              "attributedTo": "https://photos.example/828F371A-15B8-46AA-BF47-3E30CEFB8702",
+              "to": "as:Public",
+              "summary": "Page of outbox collection for Giulia Moretti",
+              "partOf": "https://photos.example/78F0E171-43B9-4123-8827-52B67715122B",
+              "prev": "https://photos.example/9e02be1c-0692-44cf-8b26-45fd7d8cb01c",
+              "next": "https://photos.example/9868fdb2-2cfd-447a-ac50-6d248b3f6718",
+              "orderedItems": [
+                "https://photos.example/d522df6e-4d7c-40b6-b290-2be5f910a545",
+                "https://photos.example/70d3a3df-e63e-43af-96b9-59b910f7f718",
+                "https://photos.example/caa22426-a6a4-4c53-931d-cf31e7a10d2f",
+                "https://photos.example/5507597e-42db-4fc0-bbea-9353dcc6b195",
+                "https://photos.example/7c43f36c-6f85-422b-9d67-0ae74ebc3730"
+              ]
+            }
+            </pre>
+        </aside>
         <p>
           The outbox accepts HTTP POST requests, with behaviour described in
           <a href="#client-to-server-interactions">Client to Server
