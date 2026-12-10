@@ -2377,16 +2377,6 @@ Location: https://dustycloud.org/likes/345
       </p>
       <section id="changelog-unreleased">
         <h3>Unreleased</h3>
-        <section id="changelog-added">
-          <h4>Added</h4>
-          <ul>
-            <li>
-              Added a <a href="#example-public-addressing">public-addressing
-              example</a> showing a <code>Like</code> addressed to an actor and
-              the Public collection.
-            </li>
-          </ul>
-        </section>
         <section id="changelog-changed">
           <h4>Changed</h4>
           <ul>
@@ -2407,6 +2397,15 @@ Location: https://dustycloud.org/likes/345
               Replaced <code>null</code> <a href="#obj-id">object
               identifiers</a> with permission to omit identifiers for
               intentionally transient or anonymous objects.
+            </li>
+            <li>
+              Expanded <a href="#obj-id">identifier scheme guidance</a> to
+              explicitly allow schemes other than HTTPS and to describe how
+              servers may handle unsupported schemes. Retained the
+              recommendation for HTTPS identifiers under the originating
+              server's authority for public content, and added a
+              <a href="#non-https-ids">compatibility note</a> recommending
+              HTTPS identifiers.
             </li>
             <li>
               Removed the <a href="#partial-updates">partial-update rule</a>
@@ -2448,6 +2447,12 @@ Location: https://dustycloud.org/likes/345
         <section id="changelog-fixed">
           <h4>Fixed</h4>
           <ul>
+            <li>
+              Corrected the <a href="#obj">JSON-LD context description</a> to
+              refer to the Activity Streams context, rather than an ActivityPub
+              context. Allowed verification other than dereferencing in the
+              content-spoofing example.
+            </li>
             <li>
               Removed the undefined requirement to allocate client-submitted <a
               href="#obj-id">object identifiers</a> in the actor's namespace.
@@ -2501,6 +2506,24 @@ Location: https://dustycloud.org/likes/345
               Capitalized SHOULD in the <a href="#outbox">outbox</a>
               recommendation for unauthenticated requests, and replaced actor
               profile with actor object in the outbox discovery text.
+              Made corresponding actor terminology corrections in
+              <a href="#inbox">Inbox</a> and
+              <a href="#client-to-server-interactions">Client to Server
+              Interactions</a>.
+            </li>
+            <li>
+              Corrected <a href="#client-to-server-interactions">client to
+              server authentication</a> wording to refer to the actor's
+              credentials, and corrected the sentence about when activities
+              appear in the outbox.
+              Used delivery rather than forwarding in
+              <a href="#client-addressing">Client Addressing</a>, and changed
+              the <a href="#followers">followers collection note</a> to
+              describe delivery of activities rather than notifications.
+            </li>
+            <li>
+              Removed literal line breaks from the JSON content string in the
+              <a href="#Overview">Overview</a> inbox example.
             </li>
             <li>
               Updated Christine Lemmer-Webber's name in the remaining
@@ -2511,7 +2534,11 @@ Location: https://dustycloud.org/likes/345
               capitalization, replaced foreign servers with remote servers,
               restored punctuation in the <a
               href="#following-property"><code>following</code> property
-              description</a>, and trimmed extra whitespace.
+              description</a> and <a href="#delete-activity-outbox">Delete
+              Activity</a>, and trimmed extra whitespace.
+              Updated the <a href="#Overview">Overview</a> to say that Activity
+              Streams includes many common terms, and that related
+              specifications were produced by the Working Group.
             </li>
           </ul>
         </section>
