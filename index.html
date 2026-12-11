@@ -1318,6 +1318,10 @@ Location: https://dustycloud.org/likes/345
           <code>Add</code>, <code>Remove</code>.
         </p>
 
+        <p class="warning" title="Discrepancy between ActivityPub and Activity Vocabulary">
+          In the Activity Vocabulary, Remove activities more semantically remove "from" the `origin` instead of removing "to" the `target`. However, in ActivityPub, the requirement is that Remove activities use the `target` property instead of the `origin` property.
+        </p>
+
       </section>
 
 
