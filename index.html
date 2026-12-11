@@ -522,17 +522,19 @@
       <section id="retrieving-objects">
         <h2>Retrieving objects</h2>
         <p>
-          The HTTP GET method may be used to dereference an object's <code>id</code> property to retrieve the object.
-          Servers MAY use HTTP content negotiation as defined in [[!RFC7231]] to
-          select the type of data to return in response to a request,
-          but MUST present the Activity Streams object representation
-          in response to
+          Objects can be retrieved by dereferencing an object's <code>id</code>.</p>
+        <p>
+          When using the `https:` scheme, the client can use the HTTP GET method as defined in [[[!RFC9110]]] to dereference the `id`. The client MUST specify an <code>Accept</code> header of
+          <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code> as the
+          media type while making the request.</p>
+        <p>
+          Servers MAY use HTTP content negotiation as defined in [[[!RFC9110]]] to
+          select the content type to return in response to a request,
+          but MUST present an Activity Streams representation
+          in response to requests that accept
           <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>,
-          and SHOULD also present the Activity Streams representation in
-          response to <code>application/activity+json</code> as well.
-          The client MUST specify an <code>Accept</code> header with the
-          <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>
-          media type in order to retrieve the object.
+          and SHOULD also present an Activity Streams representation in
+          response to requests that accept <code>application/activity+json</code> as well.
         </p>
         <p>
           Servers MAY implement other behavior for requests which do not comply
