@@ -1606,12 +1606,9 @@ Location: https://dustycloud.org/likes/345
         unless it is intended to be transient (in which case it MAY omit the
         <code>id</code>).
       <p>
-        <code>POST</code> requests (eg. to the inbox) MUST be made with a Content-Type of
-        <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>
-        and <code>GET</code> requests (see also <a href="#retrieving-objects"></a>)
-        with an Accept header of
+        <code>POST</code> requests to an inbox MUST be made with a Content-Type of
         <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>.
-        Servers SHOULD interpret a Content-Type or Accept
+        Servers SHOULD interpret a Content-Type
         header of <code>application/activity+json</code> as equivalent
         to <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>
         for server-to-server interactions.
