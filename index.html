@@ -913,16 +913,16 @@
             <code>OrderedCollection</code></a>.
         </p>
         <p>
-          The outbox stream contains activities the user has
-          published, subject to the ability of the requestor to retrieve the
+          The outbox stream contains activities the actor has
+          published, subject to the ability of the requesting agent to retrieve the
           activity (that is, the contents of the outbox are filtered by the
           permissions of the person reading it).
-          If a user submits a request without
-          <a href="#authorization">Authorization</a> the server SHOULD
+          If a request is submitted without
+          <a href="#authorization">Authorization</a>, the server SHOULD
           respond with all of the <a href="#public-addressing">Public</a>
-          posts.
-          This could potentially be all relevant objects published by the
-          user, though the number of available items is left to the
+          activities.
+          This could potentially be all relevant activities published by the
+          actor, though the number of available items is left to the
           discretion of those implementing and deploying the server.
         </p>
         <p>
