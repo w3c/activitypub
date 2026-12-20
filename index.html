@@ -1844,7 +1844,7 @@ Location: https://dustycloud.org/likes/345
           <aside class="example" title="A reply to a followers-only post that should be forwarded. The fictional authorization format shows the sender identity.">
             <pre class="http highlight">
             POST /user/foo/inbox HTTP/1.1
-            Content-Type: application/activity+json
+            Content-Type: application/ld+json; profile="https://www.w3.org/ns/activitystreams"
             Content-Length: 809
             Host: social.example
             Authorization: X-Example identity="https://remote.example/actor/414", credentials="omitted"
@@ -1881,7 +1881,7 @@ Location: https://dustycloud.org/likes/345
           <aside class="example" title="The same activity forwarded by the original poster to one of their followers">
             <pre class="http highlight">
             POST /actor/a8c347d9-426a-42e8-8d92-43ea043cf3c0/inbox HTTP/1.1
-            Content-Type: application/activity+json
+            Content-Type: application/ld+json; profile="https://www.w3.org/ns/activitystreams"
             Content-Length: 809
             Host: third.example
             Authorization: X-Example identity="https://social.example/user/foo", credentials="omitted"
